@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trayi Tiki Topple</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="landing-screen" class="screen active">
+        <div class="card">
+            <h1>Trayi Tiki Topple 💖</h1>
+            <p>A cute and competitive stacking race!</p>
+            <div class="button-group">
+                <button class="btn primary" onclick="showScreen('game-screen'); startGame();">Start Game 🌸</button>
+                <button class="btn secondary" onclick="showScreen('instructions-screen')">How to Play 📖</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="instructions-screen" class="screen">
+        <div class="card instructions-card">
+            <h2>How to Play 🎀</h2>
+            <ul>
+                <li><strong>Goal:</strong> Move your assigned tokens to the furthest cell and the top of the stack. Higher positions equal higher scores!</li>
+                <li><strong>The Board:</strong> All tokens start in a single stack at the beginning of the track.</li>
+                <li><strong>Turns:</strong> On your turn, select a cell with tokens, then choose <strong>ONE</strong> action:
+                    <ul>
+                        <li><strong>Move:</strong> Move the top 1, 2, or 3 tokens forward by exactly 1 step (order remains unchanged).</li>
+                        <li><strong>Reorder:</strong> Swap the top 2 tokens, or cycle the top 3 tokens in the stack.</li>
+                    </ul>
+                </li>
+                <li><strong>Ending:</strong> The game ends after 20 turns OR when any tokens reach the final cell.</li>
+            </ul>
+            <button class="btn secondary" onclick="showScreen('landing-screen')">Back to Menu 🔙</button>
+        </div>
+    </div>
+
+    <div id="game-screen" class="screen">
+        <div class="header">
+            <h1 class="small-title">Trayi Tiki Topple 💖</h1>
+            <div class="stats">
+                <div id="turn-indicator" class="stat-box player1-turn">Player 1's Turn</div>
+                <div class="stat-box">Turn: <span id="turn-count">1</span>/20</div>
+            </div>
+        </div>
+
+        <div class="player-goals">
+            <div class="goal-box" id="p1-goal">Player 1 Goals: <span></span></div>
+            <div class="goal-box" id="p2-goal">Player 2 Goals: <span></span></div>
+        </div>
+
+        <div class="board-container">
+            <div id="track" class="track">
+                </div>
+        </div>
+
+        <div class="controls-panel">
+            <h3>Actions for Selected Stack:</h3>
+            <p id="selection-hint">Click a stack on the board to view actions!</p>
+            <div id="action-buttons" class="action-buttons hidden">
+                <button class="btn action-btn" id="btn-move1" onclick="performAction('move', 1)">Move 1 ➡️</button>
+                <button class="btn action-btn" id="btn-move2" onclick="performAction('move', 2)">Move 2 ➡️</button>
+                <button class="btn action-btn" id="btn-move3" onclick="performAction('move', 3)">Move 3 ➡️</button>
+                <button class="btn action-btn" id="btn-reorder2" onclick="performAction('reorder', 2)">Swap Top 2 🔄</button>
+                <button class="btn action-btn" id="btn-reorder3" onclick="performAction('reorder', 3)">Cycle Top 3 🔄</button>
+            </div>
+        </div>
+
+        <div class="footer-controls">
+            <button class="btn danger" onclick="showScreen('landing-screen')">Quit Game 🚪</button>
+        </div>
+    </div>
+
+    <div id="results-screen" class="screen">
+        <div class="card">
+            <h2>Game Over! 🏁</h2>
+            <div id="winner-announcement" class="winner-text"></div>
+            <div class="scores">
+                <p id="p1-score-text"></p>
+                <p id="p2-score-text"></p>
+            </div>
+            <div id="final-ranking" class="final-ranking"></div>
+            <button class="btn primary" onclick="showScreen('landing-screen')">Play Again 💖</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
